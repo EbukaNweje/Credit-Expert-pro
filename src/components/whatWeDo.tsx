@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { useState, useEffect } from "react";
 
 const badges = [
   "SSL Secured",
@@ -16,14 +17,57 @@ const stats = [
 ];
 
 const WhatWeDo: React.FC = () => {
+  const [counts, setCounts] = useState({
+    success: 0,
+    increase: 0,
+    days: 0,
+    clients: 0,
+  });
+
+  useEffect(() => {
+    const targets = { success: 97, increase: 100, days: 30, clients: 1000 };
+    const duration = 2000; // 2 seconds
+    const steps = 60;
+    const stepDuration = duration / steps;
+
+    let currentStep = 0;
+    const interval = setInterval(() => {
+      currentStep++;
+      const progress = currentStep / steps;
+
+      setCounts({
+        success: Math.floor(targets.success * progress),
+        increase: Math.floor(targets.increase * progress),
+        days: Math.floor(targets.days * progress),
+        clients: Math.floor(targets.clients * progress),
+      });
+
+      if (currentStep >= steps) clearInterval(interval);
+    }, stepDuration);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <section className="bg-[#f8fafc] py-16">
-      <article className="w-full bg-white rounded-2xl p-8 shadow-sm border border-[#e6eef8]">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#1E3A8A]/10 to-[#f8fafc] py-16">
+      <div
+        className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#1E3A8A]/20 pointer-events-none blur-3xl"
+        aria-hidden
+      />
+      <div
+        className="absolute -left-24 -bottom-24 w-80 h-80 rounded-full bg-[#16A34A]/20 pointer-events-none blur-3xl"
+        aria-hidden
+      />
+
+      <article className="relative w-full bg-white rounded-2xl p-8 shadow-md border border-[#e6eef8]">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           {/* Badges row */}
-          <div className="flex flex-wrap items-center justify-between gap-6 py-6 bg-white w-full ">
+          <div className="flex flex-wrap items-center justify-between gap-6 py-6 bg-gradient-to-r from-white to-[#f8fafc]/50 w-full rounded-lg px-4">
             {badges.map((b) => (
-              <div key={b} className="flex items-center gap-3">
+              <div
+                key={b}
+                className="flex items-center gap-3 hover:scale-105 transition-transform"
+              >
                 <div
                   className="h-10 w-10 rounded-full flex items-center justify-center shadow-sm"
                   aria-hidden
@@ -180,20 +224,54 @@ const WhatWeDo: React.FC = () => {
           </div>
 
           {/* Stats cards */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className="bg-white rounded-xl p-8 shadow-md flex flex-col items-center border border-transparent hover:border-[#e6eef8] transition-colors"
-              >
-                <div className="text-4xl sm:text-5xl font-extrabold text-[#1E3A8A]">
-                  {s.value}
-                </div>
-                <div className="mt-3 text-sm font-medium text-[#0F172A]/70">
-                  {s.label}
-                </div>
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+            <div
+              key="success-rate"
+              className="bg-gradient-to-br from-[#f8fafc] to-white rounded-xl p-8 shadow-md flex flex-col items-center border border-[#e6eef8] hover:border-[#1E3A8A]/20 hover:shadow-lg transition-all"
+            >
+              <div className="text-5xl sm:text-6xl font-extrabold bg-gradient-to-r from-[#1E3A8A] to-[#0F172A] bg-clip-text text-transparent">
+                {counts.success}%
               </div>
-            ))}
+              <div className="mt-4 text-sm font-semibold text-[#0F172A]/75 text-center">
+                Success Rate
+              </div>
+            </div>
+
+            <div
+              key="point-increase"
+              className="bg-gradient-to-br from-[#f8fafc] to-white rounded-xl p-8 shadow-md flex flex-col items-center border border-[#e6eef8] hover:border-[#1E3A8A]/20 hover:shadow-lg transition-all"
+            >
+              <div className="text-5xl sm:text-6xl font-extrabold bg-gradient-to-r from-[#1E3A8A] to-[#0F172A] bg-clip-text text-transparent">
+                {counts.increase}+
+              </div>
+              <div className="mt-4 text-sm font-semibold text-[#0F172A]/75 text-center">
+                Point Increase
+              </div>
+            </div>
+
+            <div
+              key="day-results"
+              className="bg-gradient-to-br from-[#f8fafc] to-white rounded-xl p-8 shadow-md flex flex-col items-center border border-[#e6eef8] hover:border-[#1E3A8A]/20 hover:shadow-lg transition-all"
+            >
+              <div className="text-5xl sm:text-6xl font-extrabold bg-gradient-to-r from-[#1E3A8A] to-[#0F172A] bg-clip-text text-transparent">
+                {counts.days}
+              </div>
+              <div className="mt-4 text-sm font-semibold text-[#0F172A]/75 text-center">
+                Day Results
+              </div>
+            </div>
+
+            <div
+              key="happy-clients"
+              className="bg-gradient-to-br from-[#f8fafc] to-white rounded-xl p-8 shadow-md flex flex-col items-center border border-[#e6eef8] hover:border-[#1E3A8A]/20 hover:shadow-lg transition-all"
+            >
+              <div className="text-5xl sm:text-6xl font-extrabold bg-gradient-to-r from-[#1E3A8A] to-[#0F172A] bg-clip-text text-transparent">
+                {counts.clients}+
+              </div>
+              <div className="mt-4 text-sm font-semibold text-[#0F172A]/75 text-center">
+                Happy Clients
+              </div>
+            </div>
           </div>
         </div>
       </article>

@@ -54,29 +54,50 @@ const serviceList = [
 
 const Services: React.FC = () => {
   return (
-    <section id="services" className="py-20 bg-[#f8fafc]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section
+      id="services"
+      className="relative overflow-hidden py-20 text-[#0F172A]"
+      style={{
+        backgroundImage: `url('https://i.pinimg.com/1200x/aa/fa/60/aafa6024e986f2491da6db1b2ecb8a05.jpg')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      {/* Gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/80 to-white/75 pointer-events-none"></div>
+
+      <div
+        className="absolute -left-40 top-0 w-80 h-80 rounded-full bg-[#16A34A]/8 pointer-events-none blur-3xl"
+        aria-hidden
+      />
+      <div
+        className="absolute -right-40 -bottom-20 w-96 h-96 rounded-full bg-[#1E3A8A]/8 pointer-events-none blur-3xl"
+        aria-hidden
+      />
+
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center">
-          <h3 className="text-sm text-[#DC2626] font-semibold tracking-wider">
+          <h3 className="text-sm text-[#DC2626] font-semibold tracking-widest uppercase">
             OUR SERVICES
           </h3>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1E3A8A]">
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A]">
             Comprehensive Credit Solutions
           </h2>
-          <p className="mt-4 text-[#0F172A]/70 max-w-2xl mx-auto">
+          <p className="mt-4 text-[#0F172A]/70 max-w-2xl mx-auto text-lg">
             We offer expert services designed to improve your credit score,
             secure business funding, and help you achieve financial freedom.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {serviceList.map((s) => (
             <article
               key={s.title}
-              className="relative bg-white rounded-2xl shadow-sm border border-transparent overflow-hidden flex flex-col h-full transition transform hover:shadow-lg hover:-translate-y-1"
+              className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-md border border-[#e6eef8] overflow-hidden flex flex-col h-full transition-all duration-300 hover:shadow-xl hover:border-[#1E3A8A]/20 hover:-translate-y-2"
             >
-              {/* top red stripe */}
-              <div className="h-2 bg-[#DC2626] rounded-t-2xl" />
+              {/* top accent stripe */}
+              <div className="h-1 bg-gradient-to-r from-[#1E3A8A] to-[#DC2626]" />
 
               <div className="p-8 flex-1 flex flex-col">
                 <div
@@ -84,7 +105,7 @@ const Services: React.FC = () => {
                   aria-hidden
                 >
                   {s.title === "Credit Sweep" && (
-                    <div className="h-12 w-12 rounded-lg bg-[#1E3A8A] flex items-center justify-center text-white">
+                    <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-[#1E3A8A] to-[#0F172A] flex items-center justify-center text-white">
                       <svg
                         width="20"
                         height="20"
@@ -111,7 +132,7 @@ const Services: React.FC = () => {
                   )}
 
                   {s.title === "Business Funding" && (
-                    <div className="h-12 w-12 rounded-lg bg-[#16A34A] flex items-center justify-center text-white">
+                    <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-[#16A34A] to-[#0F172A] flex items-center justify-center text-white">
                       <svg
                         width="20"
                         height="20"
@@ -138,7 +159,7 @@ const Services: React.FC = () => {
                   )}
 
                   {s.title === "Debt Consolidation" && (
-                    <div className="h-12 w-12 rounded-lg bg-[#1E3A8A] flex items-center justify-center text-white">
+                    <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-[#DC2626] to-[#0F172A] flex items-center justify-center text-white">
                       <svg
                         width="20"
                         height="20"
@@ -165,7 +186,7 @@ const Services: React.FC = () => {
                   )}
 
                   {s.title === "Credit Approvals" && (
-                    <div className="h-12 w-12 rounded-lg bg-[#16A34A] flex items-center justify-center text-white">
+                    <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-[#16A34A] to-[#0F172A] flex items-center justify-center text-white">
                       <svg
                         width="20"
                         height="20"
@@ -192,17 +213,19 @@ const Services: React.FC = () => {
                   )}
                 </div>
 
-                <h3 className="text-xl font-semibold text-[#0F172A] mb-3">
+                <h3 className="text-xl font-bold text-[#0F172A] mb-4">
                   {s.title}
                 </h3>
-                <p className="text-sm text-[#0F172A]/70 mb-6">{s.desc}</p>
+                <p className="text-sm text-[#0F172A]/70 mb-6 leading-relaxed">
+                  {s.desc}
+                </p>
 
-                <div className="text-sm text-[#0F172A] font-medium mb-2">
+                <div className="text-xs text-[#1E3A8A] font-semibold uppercase tracking-wider mb-2">
                   Who it&apos;s for:
                 </div>
-                <p className="text-sm text-[#0F172A]/70 mb-4">{s.who}</p>
+                <p className="text-sm text-[#0F172A]/70 mb-6">{s.who}</p>
 
-                <div className="text-sm text-[#0F172A] font-medium mb-2">
+                <div className="text-xs text-[#16A34A] font-semibold uppercase tracking-wider mb-3">
                   What to expect:
                 </div>
                 <ul className="mb-6 space-y-2 text-sm text-[#0F172A]/70">
@@ -232,7 +255,7 @@ const Services: React.FC = () => {
                 <div className="mt-auto">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center w-full bg-[#1E3A8A] hover:bg-[#163468] text-white px-4 py-3 rounded-md transition-colors font-medium"
+                    className="inline-flex items-center justify-center w-full bg-gradient-to-r from-[#1E3A8A] to-[#0F172A] hover:from-[#163468] hover:to-[#0a0e1a] text-white px-4 py-3 rounded-lg transition-all duration-300 font-semibold shadow-sm hover:shadow-md"
                   >
                     {s.cta}
                   </Link>

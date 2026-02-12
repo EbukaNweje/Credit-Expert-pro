@@ -7,57 +7,66 @@ const data = [
     name: "Jessica Martinez",
     location: "Los Angeles, CA",
     quote:
-      "My credit score increased from 520 to 680 in just 3 months! I was able to get approved for a car loan and finally got the apartment I wanted. The team was professional and kept me updated every step of the way.",
+      "Within 90 days, my credit score jumped from 520 to 680. I got approved for my car loan and my dream apartment. The transparency and consistent updates made all the difference.",
   },
   {
     initials: "RJ",
     name: "Robert Johnson",
     location: "Houston, TX",
     quote:
-      "I needed business funding urgently and they delivered! Within 10 days, I had $50K to expand my restaurant. Their business funding service is a game-changer for small business owners like me.",
+      "I needed emergency business capital fast. They processed my application in 10 days and delivered $50K. This service literally saved my restaurant from closing.",
   },
   {
     initials: "SK",
     name: "Sarah Kim",
     location: "Miami, FL",
     quote:
-      "After bankruptcy, I thought my credit was ruined forever. Credit Disputer Pro helped me rebuild from scratch. Now I have a 720 score and just bought my first home. Forever grateful!",
+      "Post-bankruptcy rebuild felt impossible until I found them. They systematically fixed my credit profile. From 580 to 720 in 4 months—now I own my home.",
   },
   {
     initials: "MD",
     name: "Michael Davis",
     location: "Chicago, IL",
     quote:
-      "The credit sweep service removed 12 negative items from my report! My score jumped 140 points. I can't believe how fast it worked. Highly recommend to anyone struggling with bad credit.",
+      "12 negative items removed from my report. 140-point score increase. The speed and effectiveness of their credit sweep was incredible. Highly recommended.",
   },
   {
     initials: "EP",
     name: "Emily Parker",
     location: "Atlanta, GA",
     quote:
-      "Best decision ever! They consolidated all my debt into one payment and saved me $400/month. No more juggling multiple cards. My stress level went down and my credit score went up!",
+      "They consolidated my debt into one simple payment. Saved $400/month and eliminated the financial chaos. My stress is gone and my credit is better.",
   },
   {
     initials: "CT",
     name: "Carlos Torres",
     location: "Phoenix, AZ",
     quote:
-      "Professional, responsive, and results-driven. They turned my credit nightmare into a success story. Went from 580 to 720 in 4 months. Now I'm approved for everything I apply for!",
+      "Turned my credit disaster into a success story. Professional, responsive, results-driven. From 580 to 720 in 4 months. Now every application is approved.",
   },
 ];
 
 const Testimonials: React.FC = () => {
   return (
-    <section id="testimonials" className="py-20 bg-[#f8fafc]">
-      <div className="max-w-7xl mx-auto px-6">
+    <section
+      id="testimonials"
+      className="relative py-20 bg-gradient-to-b from-white via-[#1E3A8A]/5 to-[#0F172A]/8 overflow-hidden"
+    >
+      {/* Decorative orbs */}
+      <div className="absolute -left-40 top-20 w-80 h-80 rounded-full bg-[#16A34A]/8 pointer-events-none blur-3xl"></div>
+      <div className="absolute -right-40 bottom-20 w-80 h-80 rounded-full bg-[#1E3A8A]/8 pointer-events-none blur-3xl"></div>
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="text-center mb-12">
-          <h3 className="text-sm text-[#DC2626] font-semibold tracking-wider">
-            CLIENT SUCCESS STORIES
-          </h3>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1E3A8A]">
+          <div className="inline-block px-4 py-2 rounded-full bg-[#DC2626]/10 mb-4">
+            <h3 className="text-sm text-[#DC2626] font-semibold tracking-wider">
+              CLIENT SUCCESS STORIES
+            </h3>
+          </div>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold bg-gradient-to-r from-[#1E3A8A] via-[#0F172A] to-[#1E3A8A] bg-clip-text text-transparent">
             What Our Clients Say
           </h2>
-          <p className="mt-4 text-[#0F172A]/70 max-w-2xl mx-auto">
+          <p className="mt-4 text-[#0F172A]/70 max-w-2xl mx-auto text-lg">
             Real results from real people who transformed their credit and
             financial future with our help.
           </p>
@@ -67,10 +76,12 @@ const Testimonials: React.FC = () => {
           {data.map((t, i) => (
             <div
               key={i}
-              className="relative bg-white rounded-2xl shadow-lg p-8 overflow-hidden transition transform hover:shadow-xl hover:-translate-y-1"
+              className="relative bg-white/95 backdrop-blur rounded-2xl shadow-lg p-8 overflow-hidden transition-all transform hover:shadow-2xl hover:-translate-y-2 border border-[#1E3A8A]/10 hover:border-[#1E3A8A]/20"
             >
-              {/* left red accent stripe */}
-              <div className="absolute left-0 top-6 bottom-6 w-1 rounded-l-2xl bg-[#DC2626]"></div>
+              {/* Gradient top accent stripe */}
+              <div className="absolute left-0 top-0 w-full h-1 bg-gradient-to-r from-[#1E3A8A] via-[#16A34A] to-[#DC2626]"></div>
+              {/* left subtle accent stripe */}
+              <div className="absolute left-0 top-6 bottom-6 w-0.5 rounded-l-2xl bg-gradient-to-b from-[#1E3A8A] to-[#16A34A]"></div>
 
               <div className="flex items-center gap-4 mb-4">
                 <div className="flex items-center gap-1">
@@ -132,29 +143,23 @@ const Testimonials: React.FC = () => {
                 </div>
               </div>
 
-              <blockquote className="relative text-[#0F172A]/80 leading-relaxed mb-6 pl-6">
+              <blockquote className="relative text-[#0F172A]/80 leading-relaxed mb-6 pl-6 font-medium">
                 <svg
-                  className="absolute left-0 top-0 h-5 w-5 text-[#1E3A8A]"
+                  className="absolute left-0 top-0 h-5 w-5 text-[#1E3A8A]/40"
                   viewBox="0 0 24 24"
-                  fill="none"
+                  fill="currentColor"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden
                 >
-                  <path
-                    d="M7.17 6A5 5 0 0112 3a5 5 0 014.83 3"
-                    stroke="#1E3A8A"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                  <path d="M7.17 6A5 5 0 0112 3a5 5 0 014.83 3" />
                 </svg>
                 “{t.quote}”
               </blockquote>
 
-              <hr className="border-t border-[#e6eef8] mb-6" />
+              <div className="border-t border-[#1E3A8A]/10 mb-6"></div>
 
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-linear-to-br from-[#1E3A8A] to-[#16A34A] text-white flex items-center justify-center font-bold shadow-md">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#1E3A8A] to-[#16A34A] text-white flex items-center justify-center font-bold shadow-md text-sm">
                   {t.initials}
                 </div>
                 <div>
@@ -166,9 +171,9 @@ const Testimonials: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-16 text-center">
           <Link href="/contact" className="inline-block">
-            <span className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full shadow-lg font-semibold">
+            <span className="bg-gradient-to-r from-[#1E3A8A] to-[#0F172A] hover:from-[#163468] hover:to-[#0a0e1a] text-white px-8 py-3 rounded-lg font-semibold shadow-md hover:shadow-lg transition-all">
               Start Your Success Story
             </span>
           </Link>

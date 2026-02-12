@@ -1,0 +1,3 @@
+module.exports=[66286,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(96853);a.n(d("[project]/Desktop/Credit-Expert-pro/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},49711,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(96853);a.n(d("[project]/Desktop/Credit-Expert-pro/node_modules/next/dist/client/components/builtin/global-error.js"))},48540,a=>{"use strict";a.i(66286);var b=a.i(49711);a.n(b)}];
+
+//# sourceMappingURL=1006b_next_dist_client_components_builtin_global-error_f14cea32.js.map
